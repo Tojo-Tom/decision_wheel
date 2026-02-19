@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decision Fatigue Wheel — Can't Decide? Spin It!</title>
+  <meta name="description" content="A custom spinner wheel for teams or couples who can't decide where to eat, what movie to watch, or what to do. Spin the wheel and let fate decide!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background particles -->
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="logo">
+      <span class="logo-icon">🎰</span>
+      <h1>Decision Fatigue<span class="accent">Wheel</span></h1>
+    </div>
+    <p class="tagline">Can't decide? Let the wheel choose for you.</p>
+  </header>
+
+  <!-- Main Layout -->
+  <main class="app-main">
+    <!-- Sidebar -->
+    <aside class="sidebar glass-panel" id="sidebar">
+      <div class="category-tabs" id="categoryTabs">
+        <button class="tab active" data-category="restaurants" id="tab-restaurants">
+          <span class="tab-icon">🍕</span>
+          <span class="tab-label">Food</span>
+        </button>
+        <button class="tab" data-category="movies" id="tab-movies">
+          <span class="tab-icon">🎬</span>
+          <span class="tab-label">Movies</span>
+        </button>
+        <button class="tab" data-category="activities" id="tab-activities">
+          <span class="tab-icon">🎯</span>
+          <span class="tab-label">Activities</span>
+        </button>
+      </div>
+
+      <div class="items-section">
+        <div class="items-header">
+          <h2 id="categoryTitle">Food Choices</h2>
+          <span class="item-count" id="itemCount">0 items</span>
+        </div>
+        <div class="add-item-row">
+          <input type="text" id="newItemInput" placeholder="Add an option…" maxlength="30" autocomplete="off">
+          <button class="btn-add" id="btnAdd" title="Add item">+</button>
+        </div>
+        <ul class="item-list" id="itemList"></ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn-reset" id="btnReset" title="Reset to defaults">↺ Reset Defaults</button>
+      </div>
+    </aside>
+
+    <!-- Wheel Area -->
+    <section class="wheel-area">
+      <div class="wheel-container" id="wheelContainer">
+        <div class="pointer" id="pointer">▼</div>
+        <canvas id="wheelCanvas" width="500" height="500"></canvas>
+        <button class="spin-btn" id="spinBtn">
+          <span class="spin-btn-text">SPIN</span>
+          <span class="spin-btn-glow"></span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Result Modal -->
+  <div class="modal-overlay" id="resultModal">
+    <div class="modal glass-panel" id="modalContent">
+      <div class="confetti-container" id="confettiContainer"></div>
+      <p class="modal-label">The wheel has spoken!</p>
+      <h2 class="modal-result" id="modalResult">—</h2>
+      <p class="modal-sub" id="modalSub"></p>
+      <div class="modal-actions">
+        <button class="btn-accept" id="btnAccept">🎉 Accept Fate</button>
+        <button class="btn-respin" id="btnRespin">🔄 Spin Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
